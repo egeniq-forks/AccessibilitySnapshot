@@ -1,4 +1,4 @@
-// swift-tools-version:5.3
+// swift-tools-version:5.5
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -43,9 +43,8 @@ let package = Package(
             .upToNextMajor(from: "8.0.0")
         ),
         .package(
-            name: "SnapshotTesting",
-            url: "https://github.com/pointfreeco/swift-snapshot-testing.git",
-            .upToNextMajor(from: "1.8.0")
+            url: "https://github.com/egeniq-forks/swift-snapshot-testing",
+            branch: "feature/auto-record-option"
         ),
     ],
     targets: [
@@ -74,7 +73,7 @@ let package = Package(
             dependencies: [
                 "AccessibilitySnapshotCore",
                 "AccessibilitySnapshotParser-ObjC",
-                "SnapshotTesting"
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing")
             ],
             path: "Sources/AccessibilitySnapshot/SnapshotTesting"
         ),
